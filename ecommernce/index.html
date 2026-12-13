@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VirtualFit — 3D fashion store</title>
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; background: #f7f7f5; }
+  main { max-width: 620px; }
+  .brand { font-weight: 800; font-size: 28px; letter-spacing: -.03em; margin: 0 0 28px; }
+  .brand span { font-weight: 900; }
+  h1 { font: 400 clamp(34px, 6vw, 52px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.02em; margin: 0 0 18px; }
+  p { color: #444; margin: 0 0 16px; }
+  pre { background: #111; color: #f2f2f2; padding: 18px 20px; border-radius: 14px; overflow-x: auto; font-size: 14px; line-height: 1.7; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  small { color: #777; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Virtual<span>Fit</span></p>
+  <h1>A full-stack 3D fashion store.</h1>
+  <p>VirtualFit has a real catalogue, a database, customer accounts, checkout and an admin dashboard. That means it runs on a Node.js server. A static host like GitHub Pages can only serve this note.</p>
+  <p>To run it locally:</p>
+  <pre><code>cd ecommernce
+npm install
+npm run seed      # creates the database, sample catalogue and first admin
+npm start         # http://localhost:3000  ·  admin at /admin</code></pre>
+  <p><small>See <code>ecommernce/README.md</code> for configuration and production deployment.</small></p>
+</main>
+</body>
+</html>

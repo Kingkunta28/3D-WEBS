@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f2">
+<meta name="description" content="VirtualFit — configure clothing and shoes in real-time 3D, then order the exact variant you built.">
+<title>VirtualFit — 3D Fashion Store</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/store.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<link rel="modulepreload" href="/js/app.js">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"></button>
+  <a class="brand" href="/" data-link aria-label="VirtualFit home">Virtual<span>Fit</span></a>
+  <nav class="cat-tabs glass" id="catTabs" aria-label="Categories"><span class="pill" aria-hidden="true"></span></nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search"></button>
+    <a class="icon-btn" href="/wishlist" data-link id="wishBtn" aria-label="Wishlist"><span class="badge" hidden></span></a>
+    <a class="icon-btn" href="/account" data-link id="accountBtn" aria-label="Account"></a>
+    <button class="icon-btn" id="bagBtn" aria-label="Shopping bag" aria-controls="bagDrawer" aria-expanded="false"><span class="badge" hidden></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="brand" href="/" data-link>Virtual<span>Fit</span></a>
+      <p class="muted">Configure it in 3D. Wear exactly what you built.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/shop" data-link>Shop all</a>
+      <a href="/wishlist" data-link>Wishlist</a>
+      <a href="/account" data-link>Orders &amp; account</a>
+      <a href="/cart" data-link>Bag</a>
+    </nav>
+    <p class="muted small" id="footerNote"></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true" inert>
+  <div class="drawer-head"><h2>Your bag</h2><button class="icon-btn" id="bagClose" aria-label="Close bag"></button></div>
+  <div class="drawer-body" id="bagBody"></div>
+</aside>
+
+<div class="search-layer" id="searchLayer" hidden>
+  <form class="search-form" id="searchForm" role="search">
+    <label class="sr-only" for="searchInput">Search products</label>
+    <input id="searchInput" name="q" type="search" placeholder="Search tees, jackets, sneakers…" autocomplete="off" maxlength="100">
+    <button class="icon-btn" type="button" id="searchClose" aria-label="Close search"></button>
+  </form>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu" hidden></nav>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "virtualfit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VirtualFit — 3D fashion e-commerce platform with product configurator and admin dashboard",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "migrate": "node server/cli/migrate.js",
+    "seed": "node server/cli/seed.js",
+    "create-admin": "node server/cli/create-admin.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node test/e2e/browser-smoke.mjs"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}
