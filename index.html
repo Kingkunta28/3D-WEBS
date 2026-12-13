@@ -32,7 +32,36 @@
         min-width: 320px;
       }
 
+      .gallery-background {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        overflow: hidden;
+        background: #111114;
+        pointer-events: none;
+      }
+
+      .gallery-background video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-background::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgb(17 17 20 / 66%),
+          rgb(17 17 20 / 78%)
+        );
+        content: "";
+      }
+
       .page {
+        position: relative;
+        z-index: 1;
         width: min(1440px, 100%);
         margin: 0 auto;
         padding: clamp(24px, 6vw, 88px);
@@ -184,9 +213,20 @@
           font-size: 10px;
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gallery-background video {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
+    <div class="gallery-background" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" tabindex="-1">
+        <source src="./gallery-assets/gallery-video.mp4" type="video/mp4" />
+      </video>
+    </div>
     <main class="page">
       <header>
         <p class="eyebrow">Project collection</p>
@@ -290,6 +330,24 @@
               class="preview-frame"
               src="./weather%20app/index.html"
               title="Preview of Weather Forecast — Central Jakarta"
+              loading="eager"
+              allow="autoplay; fullscreen"
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h2>Medusa JF-4 — Field Simulator</h2>
+            <a href="./medusa/index.html" target="_blank" rel="noopener noreferrer">
+              Open project
+            </a>
+          </div>
+          <div class="preview">
+            <iframe
+              class="preview-frame"
+              src="./medusa/index.html"
+              title="Preview of Medusa JF-4 — Field Simulator"
               loading="eager"
               allow="autoplay; fullscreen"
             ></iframe>
