@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111114" />
+    <meta
+      name="description"
+      content="A gallery of the interactive web experiences in this project."
+    />
+    <title>Web Experiences</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: #111114;
+        color: #f5f3ef;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+
+      .page {
+        width: min(1440px, 100%);
+        margin: 0 auto;
+        padding: clamp(24px, 6vw, 88px);
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: #b6a2ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 800px;
+        margin: 0;
+        font-size: clamp(44px, 8vw, 104px);
+        font-weight: 600;
+        letter-spacing: -0.075em;
+        line-height: 0.95;
+      }
+
+      .intro {
+        max-width: 540px;
+        margin: 24px 0 0;
+        color: #a6a4ad;
+        font-size: clamp(16px, 2vw, 19px);
+        line-height: 1.65;
+      }
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+        gap: 20px;
+        margin-top: clamp(48px, 8vw, 100px);
+      }
+
+      .project {
+        overflow: hidden;
+        border: 1px solid #303036;
+        border-radius: 14px;
+        background: #19191e;
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .project:hover {
+        border-color: #514d63;
+        transform: translateY(-2px);
+      }
+
+      .project-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 60px;
+        padding: 16px 18px;
+      }
+
+      .project-header h2 {
+        margin: 0;
+        font-size: clamp(16px, 1.5vw, 19px);
+        font-weight: 550;
+        letter-spacing: -0.035em;
+      }
+
+      .project-header a {
+        flex: 0 0 auto;
+        color: #c5b7ff;
+        font-size: 12px;
+        text-decoration: none;
+      }
+
+      .project-header a:hover {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .preview {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-top: 1px solid #303036;
+        background: #e9e4dc;
+      }
+
+      .preview-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 1440px;
+        height: 810px;
+        border: 0;
+        transform: scale(var(--preview-scale, 0.2));
+        transform-origin: top left;
+        pointer-events: auto;
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          padding: 24px 16px;
+        }
+
+        h1 {
+          font-size: clamp(38px, 12vw, 52px);
+        }
+
+        .intro {
+          margin-top: 14px;
+        }
+
+        .projects {
+          gap: 14px;
+          margin-top: 30px;
+        }
+
+        .project-header {
+          align-items: center;
+          gap: 10px;
+          min-height: 54px;
+          padding: 12px 14px;
+        }
+
+        .project-header h2 {
+          font-size: 15px;
+          line-height: 1.35;
+        }
+
+        .project-header a {
+          font-size: 11px;
+        }
+
+      }
+
+      @media (max-width: 360px) {
+        .project-header {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .project-header a {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Project collection</p>
+        <h1>Web experiences</h1>
+        <p class="intro">
+          Explore the interactive projects in this collection. Each experience
+          is shown below and can also be opened on its own.
+        </p>
+      </header>
+
+      <section class="projects" aria-label="Project previews">
+        <article class="project">
+          <div class="project-header">
+            <h2>Paperlark Studio — Meet the Cast</h2>
+            <a href="./viatu/index.html" target="_blank" rel="noopener noreferrer">
+              Open project
+            </a>
+          </div>
+          <div class="preview">
+            <iframe
+              class="preview-frame"
+              src="./viatu/index.html"
+              title="Preview of Paperlark Studio — Meet the Cast"
+              loading="eager"
+              allow="autoplay; fullscreen"
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h2>VirtualFit — Spatial Try-On</h2>
+            <a
+              href="./E%20COMMARNCE%20WEB/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open project
+            </a>
+          </div>
+          <div class="preview">
+            <iframe
+              class="preview-frame"
+              src="./E%20COMMARNCE%20WEB/index.html"
+              title="Preview of VirtualFit — Spatial Try-On"
+              loading="eager"
+              allow="autoplay; fullscreen"
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h2>Offcut — Clothing Rail</h2>
+            <a href="./nguo/index.html" target="_blank" rel="noopener noreferrer">
+              Open project
+            </a>
+          </div>
+          <div class="preview">
+            <iframe
+              class="preview-frame"
+              src="./nguo/index.html"
+              title="Preview of Offcut — Clothing Rail"
+              loading="eager"
+              allow="autoplay; fullscreen"
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h2>Haven — Spatial Home</h2>
+            <a href="./dashboard/index.html" target="_blank" rel="noopener noreferrer">
+              Open project
+            </a>
+          </div>
+          <div class="preview">
+            <iframe
+              class="preview-frame"
+              src="./dashboard/index.html"
+              title="Preview of Haven — Spatial Home"
+              loading="eager"
+              allow="autoplay; fullscreen"
+            ></iframe>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-header">
+            <h2>Weather Forecast — Central Jakarta</h2>
+            <a
+              href="./weather%20app/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open project
+            </a>
+          </div>
+          <div class="preview">
+            <iframe
+              class="preview-frame"
+              src="./weather%20app/index.html"
+              title="Preview of Weather Forecast — Central Jakarta"
+              loading="eager"
+              allow="autoplay; fullscreen"
+            ></iframe>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script>
+      const fitProjectPreviews = () => {
+        document.querySelectorAll(".preview").forEach((preview) => {
+          const scale = preview.clientWidth / 1440;
+          preview
+            .querySelector(".preview-frame")
+            .style.setProperty("--preview-scale", String(scale));
+        });
+      };
+
+      fitProjectPreviews();
+      window.addEventListener("resize", fitProjectPreviews);
+    </script>
+  </body>
+</html>

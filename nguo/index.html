@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Offcut</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="scripts.js" defer></script>
+  </head>
+  <body>
+    <main id="art">
+      <div id="about" class="ui dim">About</div>
+      <div id="logo" class="dim">Offcut</div>
+      <div id="contact" class="ui dim dimmer">Contact</div>
+      <div id="rail" class="dim"></div>
+      <div id="rack" class="dim"></div>
+      <div id="cap" class="dimmer">
+        <b id="cap-name"></b>
+        <span id="cap-price"></span>
+      </div>
+      <button id="avail" class="pill ui dim dimmer" type="button">
+        See availability
+      </button>
+      <div id="band" class="dimmer">
+        <div id="track"></div>
+      </div>
+      <div id="det">
+        <div class="hit" aria-hidden="true"></div>
+        <div id="big2"></div>
+        <div id="big"></div>
+        <button id="prev" class="arr" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5 8 12l7 7"></path>
+          </svg>
+        </button>
+        <button id="next" class="arr" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </button>
+        <section id="info" aria-live="polite">
+          <div id="num"></div>
+          <div id="name"></div>
+          <div id="price"></div>
+          <button class="pill ui" type="button">See availability</button>
+        </section>
+        <button id="close" class="ui" type="button">Close</button>
+      </div>
+    </main>
+  </body>
+</html>

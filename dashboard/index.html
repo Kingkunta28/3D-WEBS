@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#738174" />
+    <title>Haven — Spatial Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="scripts.js" defer></script>
+  </head>
+  <body>
+    <div id="room" aria-hidden="true">
+      <video id="room-video" autoplay muted loop playsinline></video>
+      <div class="room-glow"></div>
+      <div class="room-vignette"></div>
+      <div id="room-dim"></div>
+    </div>
+
+    <div class="scene">
+      <div class="ui-stage">
+        <nav class="tabs glass" aria-label="Rooms">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button class="tab" data-room="favorites" aria-label="Favorites">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.5 4.5 0 0 1 8.8-1.1 4.5 4.5 0 0 1 8.8 1.1Z"/></svg>
+            <span>Favorites</span>
+          </button>
+          <button class="tab active" data-room="living" aria-label="Living room">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M3 19v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M5 17h14M6 19v1m12-1v1"/></svg>
+            <span>Living room</span>
+          </button>
+          <button class="tab" data-room="kitchen" aria-label="Kitchen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3m-3 7v11m9-18v18m0-18c3 2 4 5 4 8h-4"/></svg>
+            <span>Kitchen</span>
+          </button>
+          <button class="tab" data-room="bathroom" aria-label="Bathroom">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V6a3 3 0 0 1 6 0v2m-6 4h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3Zm3 8v1m10-1v1"/></svg>
+            <span>Bathroom</span>
+          </button>
+          <button class="tab" data-room="bedroom" aria-label="Bedroom">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6m0 9h18v4m0-7V8a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v3m-8 0h8M3 19v2m18-2v2"/></svg>
+            <span>Bedroom</span>
+          </button>
+          <button class="add-room" type="button" aria-label="Add room">+</button>
+        </nav>
+
+        <aside class="rail glass" aria-label="Home controls">
+          <button class="rail-button" aria-label="Home" data-tip="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>
+          </button>
+          <button class="rail-button selected" aria-label="Lighting" data-tip="Lighting">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.7c.8.6 1 1.2 1 2.3h6c0-1.1.2-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+          </button>
+          <button class="rail-button" aria-label="Climate" data-tip="Climate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0a4 4 0 1 0 4 4 4 4 0 0 0-4-4Zm0-6a2 2 0 0 1 4 0v9"/></svg>
+          </button>
+          <button class="rail-button" aria-label="Security" data-tip="Security">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </button>
+          <button class="rail-button" aria-label="Settings" data-tip="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg>
+          </button>
+        </aside>
+
+        <main class="window glass" aria-label="Haven smart home dashboard">
+          <section class="card camera-card">
+            <video id="camera-video" autoplay muted loop playsinline></video>
+            <div class="camera-still"></div>
+            <div class="scanlines"></div>
+            <div class="camera-shade"></div>
+            <div class="live-chip glass"><i></i> Live</div>
+            <div class="record-clock">REC · <span id="clock">09:41:07</span></div>
+            <div class="camera-caption"><b id="camera-room">Living room</b><span>Live camera</span></div>
+          </section>
+
+          <section class="card thermostat-card">
+            <header class="card-heading">
+              <div>
+                <h1 id="dial-heading">Thermostat · 22°</h1>
+                <span class="status-chip"><i></i><span id="heat-status">Heating</span></span>
+              </div>
+              <button class="gear" type="button" aria-label="Thermostat settings">⚙</button>
+            </header>
+            <div class="dial-wrap">
+              <svg id="dial" class="dial" viewBox="0 0 260 260" role="slider" aria-label="Set temperature" tabindex="0">
+                <defs>
+                  <linearGradient id="dial-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e3fbb0"/>
+                    <stop offset="48%" stop-color="#8ef0d6"/>
+                    <stop offset="100%" stop-color="#3cc4b4"/>
+                  </linearGradient>
+                  <filter id="dial-glow" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="5"/>
+                  </filter>
+                </defs>
+                <g id="ticks"></g>
+                <circle class="dial-track" cx="130" cy="130" r="104"/>
+                <circle id="dial-glow-arc" class="dial-glow" cx="130" cy="130" r="104"/>
+                <circle id="dial-arc" class="dial-arc" cx="130" cy="130" r="104"/>
+                <circle id="dial-knob" class="dial-knob" cx="0" cy="0" r="9"/>
+                <circle class="dial-hit" cx="130" cy="130" r="104"/>
+              </svg>
+              <button class="power" type="button" aria-label="Toggle thermostat power">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10m6.4-6.4a9 9 0 1 1-12.8 0"/></svg>
+              </button>
+              <div class="dial-readout"><strong id="dial-value">22°</strong><span>Target temperature</span></div>
+            </div>
+          </section>
+
+          <button class="card scene-card" type="button">
+            <span class="scene-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </span>
+            <span class="scene-label"><b id="scene-name">Morning</b><small>Scene</small></span>
+            <span class="scene-play" aria-label="Play scene">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg>
+            </span>
+            <span class="scene-ripple"></span>
+          </button>
+
+          <section class="card vacuum-card">
+            <div class="vacuum-top">
+              <div class="device-icons">
+                <span class="device-icon robot-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 13h8m-6-4h.01M14 9h.01M9 17l-2 2m8-2 2 2"/></svg></span>
+                <span class="home-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></span>
+              </div>
+              <span class="device-status" id="vacuum-status">Docked</span>
+            </div>
+            <div class="vacuum-copy">
+              <h2 id="vacuum-name">Robot vacuum</h2>
+              <p id="vacuum-detail">Ready when you are</p>
+            </div>
+            <button class="toggle vacuum-toggle" type="button" aria-label="Start robot vacuum"><i></i></button>
+            <div class="vacuum-progress"><i></i></div>
+          </section>
+
+          <section class="card lights-card on">
+            <div class="lights-top">
+              <span class="bulb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.7c.8.6 1 1.2 1 2.3h6c0-1.1.2-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg></span>
+              <span class="lights-status" id="lights-status">On</span>
+            </div>
+            <div class="lights-copy">
+              <h2 id="lights-name">Ceiling lights</h2>
+              <p id="lights-detail">On · 72%</p>
+            </div>
+            <button class="toggle lights-toggle on" type="button" aria-label="Turn lights off"><i></i></button>
+          </section>
+
+          <div class="card brightness-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07-7.07-1.42 1.42M6.35 17.65l-1.42 1.42m14.14 0-1.42-1.42M6.35 6.35 4.93 4.93"/></svg>
+            <div class="brightness-track" role="slider" aria-label="Room brightness" aria-valuemin="1" aria-valuemax="100" aria-valuenow="72" tabindex="0">
+              <span class="brightness-fill"></span>
+            </div>
+            <b id="brightness-value">72%</b>
+          </div>
+
+          <section class="card music-card">
+            <div class="album-wrap"><img id="album-art" alt="Slow Bloom album artwork" /></div>
+            <div class="music-info">
+              <div class="now-playing">
+                <span class="note-badge">♫</span><span>Now Playing</span>
+                <span class="equalizer"><i></i><i></i><i></i></span>
+              </div>
+              <div class="music-time"><span id="music-current">1:12</span> / <span id="music-duration">3:24</span></div>
+              <div class="track-copy"><h2 id="track-title">Slow Bloom</h2><p id="track-artist">Nami</p></div>
+              <div class="music-progress" role="slider" aria-label="Track position" tabindex="0"><span></span></div>
+              <div class="music-controls">
+                <button type="button" id="track-prev" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m13-14L8 12l11 7V5Z"/></svg></button>
+                <button type="button" id="music-toggle" class="music-toggle" aria-label="Pause music"><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg></button>
+                <button type="button" id="track-next" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l11 7-11 7V5Z"/></svg></button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <div class="toast glass" role="status" aria-live="polite">
+          <span>✓</span><b id="toast-message"></b>
+        </div>
+        <div class="cursor" aria-hidden="true"></div>
+      </div>
+    </div>
+  </body>
+</html>
